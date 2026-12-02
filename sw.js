@@ -1,5 +1,5 @@
 // リマの旅 offline service worker
-const SHELL='rima-shell-v202612022330',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
+const SHELL='rima-shell-v202612022333',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.enc','data/manifest.enc','data/index.enc'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('rima-shell-')&&k!==SHELL)||k==='rima-audio-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -15,5 +15,5 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
     e.respondWith(caches.open(FONTS).then(c=>c.match(r).then(hit=>{const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit);return hit||net})));return}
   if(u.origin===location.origin){ // app + data: network first so updates arrive; cached copy when offline
-    e.respondWith(fetch(r).then(res=>{if(sameSite(res)){const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html'))))}
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(sameSite(res)){const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html'))))}
 });

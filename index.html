@@ -32,7 +32,7 @@ async function putKey(k){try{const d=await db();await new Promise(r=>{const t=d.
 async function delKey(){try{const d=await db();await new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').delete('key');t.oncomplete=r;t.onerror=r})}catch(e){}}
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC').trim()),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(KDF.salt),iterations:KDF.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
-let APP=null;async function appBytes(){if(!APP){const r=await fetch('app.enc');if(!r.ok)throw new Error('net');APP=new Uint8Array(await r.arrayBuffer())}return APP}
+let APP=null;async function appBytes(){if(!APP){const r=await fetch('app.enc',{cache:'no-cache'});if(!r.ok)throw new Error('net');APP=new Uint8Array(await r.arrayBuffer())}return APP}
 async function open(key){const b=await appBytes();const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
   const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   window.RIMA_KEY=key;document.open();document.write(html);document.close()}
