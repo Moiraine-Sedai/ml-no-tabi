@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050506"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="リマの旅">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>リマの旅</title>
+<style>
+html,body{margin:0;height:100%;background:#050506;color:#efe6d2;font:16px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.card{width:100%;max-width:360px;border:1.5px solid #e9e1cf38;border-radius:4px;box-shadow:5px 5px 0 #ff6fae1f;background:#0c0c0e;padding:28px 22px;text-align:center}
+.sun{width:84px;height:84px;border-radius:50%;background:#d7262e;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font:800 40px "Hiragino Mincho ProN","Yu Mincho",serif;color:#f6efe0}
+h1{font:800 26px "Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 4px}p{margin:0 0 18px;color:#a9a99d;font-size:14px}
+input[type=password]{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:4px;border:1px solid #3a3733;background:#18181b;color:#efe6d2}
+input:focus{outline:2px solid #ff6fae;outline-offset:1px}
+label{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 16px;font-size:14px;color:#a9a99d}
+button{width:100%;font-size:17px;font-weight:700;padding:12px;border-radius:4px;border:1px solid #ff4a52;background:#d7262e;color:#fff;box-shadow:3px 3px 0 #ff6fae55}
+button:disabled{opacity:.6}.err{color:#f07a5f;min-height:22px;margin-top:10px;font-size:14px}
+</style></head><body>
+<div class="wrap"><form class="card" id="f" hidden>
+  <div class="sun">旅</div><h1>リマの旅</h1><p>Private. Enter your password.</p>
+  <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>
+  <label><input type="checkbox" id="rem" checked> Remember on this phone</label>
+  <button id="go">Open</button><div class="err" id="err"></div>
+</form></div>
+<script>
+const KDF={salt:"2cOoYxBVhPQG74fJ/PDGzA==",iter:600000};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open('rima-lock',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function getKey(){try{const d=await db();return await new Promise(r=>{const q=d.transaction('k').objectStore('k').get('key');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+async function putKey(k){try{const d=await db();await new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(k,'key');t.oncomplete=r;t.onerror=r})}catch(e){}}
+async function delKey(){try{const d=await db();await new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').delete('key');t.oncomplete=r;t.onerror=r})}catch(e){}}
+async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC').trim()),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(KDF.salt),iterations:KDF.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
+let APP=null;async function appBytes(){if(!APP){const r=await fetch('app.enc');if(!r.ok)throw new Error('net');APP=new Uint8Array(await r.arrayBuffer())}return APP}
+async function open(key){const b=await appBytes();const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));
+  const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  window.RIMA_KEY=key;document.open();document.write(html);document.close()}
+(async()=>{const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+  const k=await getKey();if(k){try{await open(k);return}catch(e){if(e.message==='net'){f.hidden=false;err.textContent='Could not load the app. Connect to the internet once, then try again.';}}}
+  f.hidden=false;document.getElementById('pw').focus();
+  f.onsubmit=async e=>{e.preventDefault();go.disabled=true;go.textContent='Opening…';err.textContent='';
+    try{const key=await derive(document.getElementById('pw').value);await appBytes();
+      try{await crypto.subtle.decrypt({name:'AES-GCM',iv:APP.slice(0,12)},key,APP.slice(12))}catch(x){throw new Error('pw')}
+      if(document.getElementById('rem').checked)await putKey(key);else await delKey();await open(key)}
+    catch(x){go.disabled=false;go.textContent='Open';err.textContent=x.message==='pw'?'Wrong password.':'Could not load the app. Check your internet and try again.'}}})();
+</script></body></html>
