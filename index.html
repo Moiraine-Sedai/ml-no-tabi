@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050506"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="リマの旅">
+<meta name="theme-color" content="#14152f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="リマの旅">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <title>リマの旅</title>
 <style>
-html,body{margin:0;height:100%;background:#050506;color:#efe6d2;font:16px/1.5 system-ui,-apple-system,sans-serif}
-.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-.card{width:100%;max-width:360px;border:1.5px solid #e9e1cf38;border-radius:4px;box-shadow:5px 5px 0 #ff6fae1f;background:#0c0c0e;padding:28px 22px;text-align:center}
-.sun{width:84px;height:84px;border-radius:50%;background:#d7262e;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font:800 40px "Hiragino Mincho ProN","Yu Mincho",serif;color:#f6efe0}
-h1{font:800 26px "Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 4px}p{margin:0 0 18px;color:#a9a99d;font-size:14px}
-input[type=password]{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:4px;border:1px solid #3a3733;background:#18181b;color:#efe6d2}
-input:focus{outline:2px solid #ff6fae;outline-offset:1px}
-label{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 16px;font-size:14px;color:#a9a99d}
-button{width:100%;font-size:17px;font-weight:700;padding:12px;border-radius:4px;border:1px solid #ff4a52;background:#d7262e;color:#fff;box-shadow:3px 3px 0 #ff6fae55}
-button:disabled{opacity:.6}.err{color:#f07a5f;min-height:22px;margin-top:10px;font-size:14px}
+@font-face{font-family:"Dot89";src:url(fonts/dot.woff2) format("woff2");font-display:swap}@font-face{font-family:"Zen89";src:url(fonts/zen5.woff2) format("woff2");font-display:swap}
+:root{--tv1:#ffc8df;--tv2:#fb9dc6;--tv3:#ee83b3;--tv4:#c75d94}
+html,body{margin:0;min-height:100%;background:#14152f;color:#f8f1ff;font:16px/1.4 Zen89,"Hiragino Sans",system-ui,sans-serif}
+.room{position:relative;height:calc(716px*var(--k,1));overflow:hidden;background:#1a1b3a}.room-in{position:absolute;left:50%;top:0;width:1440px;height:720px;margin-left:-720px;transform:scale(var(--k,1));transform-origin:50% 0}
+.room-img{position:absolute;left:0;top:0;width:1440px;height:720px;display:block}.room-shelf{position:absolute;left:525px;top:0;width:390px;height:133.2px;display:block}@media(max-width:619px){.room-img{left:525px;width:390px}}
+.tv{position:absolute;left:559px;top:150px;width:322px;height:260px;border-radius:14px;overflow:hidden;background:radial-gradient(95% 85% at 50% 42%,rgba(20,58,74,.5),rgba(8,18,34,.42) 80%)}
+.tv::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(2,6,18,.22) 0 1px,transparent 1px 3px)}.tv::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:14px;background:radial-gradient(60% 34% at 24% 3%,rgba(255,255,255,.13),transparent 70%);box-shadow:inset 0 0 30px 3px rgba(2,4,14,.6)}
+main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,rgba(20,21,47,0),#14152f)}
+form{position:relative;z-index:2;padding:12px 17px 0}form[hidden]{display:none}
+h1{font:400 33px/1.05 Dot89,monospace;margin:0;text-shadow:0 0 14px rgba(255,143,191,.35)}h1::after{content:"";display:block;height:9px;margin-top:8px;background:linear-gradient(180deg,#8fd0ff 0 2px,transparent 2px 3.5px,#ffe08a 3.5px 5.5px,transparent 5.5px 7px,#ff8fbf 7px 9px)}
+.fl{display:block;margin:9px 0 3px;font-size:15px;color:#9ff0d0}
+input[type=password]{width:100%;box-sizing:border-box;font:17px Zen89,sans-serif;height:46px;padding:0 12px;border-radius:8px;border:1.5px solid #6f86b8;background:#1b2947;color:#fff}
+:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.rem{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:#dfe6fa}.rem input{width:22px;height:22px;accent-color:#ff8fbf;margin:0}
+button{width:100%;height:52px;font:700 19px Zen89,sans-serif;border-radius:8px;border:0;background:#ff8fbf;color:#2a0b20;box-shadow:0 6px 22px rgba(255,143,191,.22);cursor:pointer;transition:transform .18s,box-shadow .18s}button:active{transform:translateY(1px);box-shadow:none}button:disabled{background:#565a96;color:#d9d9f2;box-shadow:none}
+.err{position:absolute;left:530px;top:566px;width:182px;height:128px;box-sizing:border-box;padding:18px 12px 0 24px;transform:rotate(-.6deg);font-size:15px;line-height:1.35;font-weight:500;color:#3a2a3e}
+.vcr{position:absolute;left:698px;top:514px;width:96px;height:23px;display:flex;align-items:center;justify-content:center;font:15px Dot89,monospace;color:#9ff0d0;margin:0}
+
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body>
-<div class="wrap"><form class="card" id="f" hidden>
-  <div class="sun">旅</div><h1>リマの旅</h1><p>Private. Enter your password.</p>
-  <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>
-  <label><input type="checkbox" id="rem" checked> Remember on this phone</label>
-  <button id="go">Open</button><div class="err" id="err"></div>
-</form></div>
+<main class="room"><div class="room-in"><picture><source media="(max-width:619px)" srcset="img/room-phone.webp"><img class="room-img" src="img/room-wide.webp" alt="" width="1440" height="720"></picture><picture><source media="(max-width:619px)" srcset="img/shelf-phone.webp"><img class="room-shelf" src="img/shelf-wide.webp" alt=""></picture><div class="tv"><form id="f" hidden>
+<h1>リマの旅</h1><label class="fl" for="pw">Password</label>
+<input type="password" id="pw" autocomplete="current-password" required aria-describedby="err">
+<label class="rem"><input type="checkbox" id="rem" checked> Remember on this phone</label>
+<button id="go">Turn on the TV</button></form></div><div class="err" id="err" role="alert">Private. Only you can open this.</div><p class="vcr" aria-hidden="true">1989</p></div></main>
 <script>
+(()=>{const f=()=>{const w=document.documentElement.clientWidth;document.documentElement.style.setProperty("--k",(w<620?w/390:Math.max(1.06,w/1440)).toFixed(4))};f();addEventListener("resize",f)})();
 const KDF={salt:"2cOoYxBVhPQG74fJ/PDGzA==",iter:600000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function db(){return new Promise((res,rej)=>{const r=indexedDB.open('rima-lock',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -39,9 +48,9 @@ async function open(key){const b=await appBytes();const plain=await crypto.subtl
 (async()=>{const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
   const k=await getKey();if(k){try{await open(k);return}catch(e){if(e.message==='net'){f.hidden=false;err.textContent='Could not load the app. Connect to the internet once, then try again.';}}}
   f.hidden=false;document.getElementById('pw').focus();
-  f.onsubmit=async e=>{e.preventDefault();go.disabled=true;go.textContent='Opening…';err.textContent='';
+  f.onsubmit=async e=>{e.preventDefault();go.disabled=true;go.textContent='Warming up…';err.textContent='';
     try{const key=await derive(document.getElementById('pw').value);await appBytes();
       try{await crypto.subtle.decrypt({name:'AES-GCM',iv:APP.slice(0,12)},key,APP.slice(12))}catch(x){throw new Error('pw')}
       if(document.getElementById('rem').checked)await putKey(key);else await delKey();await open(key)}
-    catch(x){go.disabled=false;go.textContent='Open';err.textContent=x.message==='pw'?'Wrong password.':'Could not load the app. Check your internet and try again.'}}})();
+    catch(x){go.disabled=false;go.textContent='Turn on the TV';err.textContent=x.message==='pw'?'That password is not right. Check for capital letters, then try again.':'Could not load the app. Check your internet and try again.'}}})();
 </script></body></html>
