@@ -1,6 +1,6 @@
 // リマの旅 offline service worker
-const SHELL='rima-shell-v202701011235',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
-const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.enc','data/manifest.enc','data/index.enc','data/manifest2.enc','data/path.enc'];
+const SHELL='rima-shell-v202701011819',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
+const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.enc','data/manifest4.enc','data/index.enc','data/path.enc'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('rima-shell-')&&k!==SHELL)||k==='rima-audio-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const sameSite=res=>res&&res.ok&&!res.redirected&&res.type==='basic';
