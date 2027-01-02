@@ -1,5 +1,5 @@
 // リマの旅 offline service worker
-const SHELL='rima-shell-v202701012205',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
+const SHELL='rima-shell-v202701020603',AUDIO='rima-audio-v2',FONTS='rima-fonts-v1';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.enc','fonts/dot.woff2','fonts/zen5.woff2','fonts/zen7.woff2','img/room-phone.webp','img/shelf-phone.webp','img/tape.webp','img/reel.webp','img/glow.webp','img/b-read.webp','img/b-prog.webp','img/b-more.webp','img/t-0.webp','img/t-1.webp','img/t-2.webp','img/t-3.webp','img/t-4.webp','img/t-gold.webp','img/t-empty.webp','img/o-round.webp','img/o-learn.webp','img/o-shadow.webp','img/o-cards.webp','img/o-read.webp','img/o-watch.webp','img/o-kanji.webp','img/o-list.webp','img/o-stats.webp','img/o-settings.webp','img/o-mic.webp','img/o-clip.webp','data/manifest4.enc','data/index.enc','data/path.enc'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('rima-shell-')&&k!==SHELL)||k==='rima-audio-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
